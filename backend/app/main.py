@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from app.bookings import router as bookings_router
 from app.events import router as events_router
 from fastapi import FastAPI
@@ -11,6 +12,13 @@ app = FastAPI(
     title="Event Ticket Booking System",
     description="API for managing events and ticket bookings",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 Base.metadata.create_all(bind=engine)
