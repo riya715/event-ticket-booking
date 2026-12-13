@@ -1,0 +1,22 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Temporary files
+error.txt
+
+# SQLite database
+*.db
+
+# Mac files
+.DS_Store
