@@ -1,29 +1,38 @@
-# Event Ticket Booking System
+# Eventify – Event Ticket Booking System
 
-A backend application built using **FastAPI** and **SQLite** that allows users to register, log in, explore events, book tickets, view their bookings, and cancel bookings.
+A full-stack Event Ticket Booking System that allows users to explore upcoming events, register, log in, book tickets, manage bookings, and cancel reservations.
 
 ## Features
 
 - User registration and login
-- Password hashing
+- Secure password hashing
 - JWT-based authentication
-- Create and view events
-- Book tickets for events
+- Browse and search upcoming events
+- View ticket availability and prices
+- Book multiple tickets
 - View personal bookings
 - Cancel bookings
-- Ticket availability management
-- Input validation and error handling
-- Automated API tests using Pytest
+- Automatic ticket availability restoration after cancellation
+- Responsive React frontend
+- Admin event management API
 
-## Tech Stack
+## Technology Stack
+
+**Frontend**
+
+- React.js
+- HTML5
+- CSS3
+- Tailwind CSS
+- Vite
+
+**Backend**
 
 - Python
 - FastAPI
-- SQLite
 - SQLAlchemy
-- Pydantic
+- SQLite
 - JWT Authentication
-- Pytest
 
 ## Project Structure
 
@@ -31,69 +40,70 @@ A backend application built using **FastAPI** and **SQLite** that allows users t
 event-ticket-booking/
 ├── backend/
 │   ├── app/
-│   │   ├── auth.py
-│   │   ├── bookings.py
-│   │   ├── database.py
-│   │   ├── events.py
-│   │   ├── main.py
-│   │   ├── models.py
-│   │   └── schemas.py
 │   ├── tests/
 │   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+├── screenshots/
+├── prompts/
 ├── .gitignore
 └── README.md
 ```
 
 ## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/riya715/event-ticket-booking.git
-cd event-ticket-booking/backend
+cd event-ticket-booking
 ```
 
-2. Create and activate a virtual environment:
+### 2. Start the backend
 
 ```bash
-python -m venv venv
+cd backend
+python3 -m venv venv
 source venv/bin/activate
-```
-
-3. Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-4. Configure your secret key:
+Configure your `SECRET_KEY` environment variable before starting the application.
 
 ```bash
-export SECRET_KEY="$(openssl rand -hex 32)"
-```
-
-5. Start the application:
-
-```bash
+export SECRET_KEY="your-secret-key"
 python -m uvicorn app.main:app --reload --port 8001
 ```
 
-## API Documentation
+Backend: http://127.0.0.1:8001
 
-Open the interactive Swagger documentation:
+API documentation: http://127.0.0.1:8001/docs
 
-http://127.0.0.1:8001/docs
+### 3. Start the frontend
 
-## Run Tests
-
-From the `backend` directory:
+Open a second terminal:
 
 ```bash
-pytest -v
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: http://localhost:5173
+
+## Testing
+
+Run backend tests:
+
+```bash
+cd backend
+pytest
 ```
 
 ## Author
 
-Riya Kumari
+**Riya Kumari**
 
 GitHub: https://github.com/riya715
